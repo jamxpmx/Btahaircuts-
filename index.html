@@ -7,12 +7,12 @@
     <title>BTA Haircuts | BTAHAIRCUTS|Your next cut awaits!</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --ink:#090a0b; --paper:#f5f4ef; --silver:#c8c8c3; --bright:#fff; --muted:var(--ink); --line:rgba(9,10,11,.16); --pr-blue:#3d5f85; --pr-red:#7b1f2c; --display:'Sora',Arial,sans-serif; --body:'Inter',Arial,sans-serif; --mono:'Space Mono',monospace; }
+        :root { --ink:#090a0b; --paper:#fffdf8; --silver:#c8c8c3; --bright:#fff; --muted:var(--ink); --line:rgba(9,10,11,.16); --pr-blue:#20543b; --pr-red:#c43d4a; --christmas-red:#c43d4a; --christmas-green:#123b2c; --display:'Playfair Display',Georgia,serif; --body:'Playfair Display',Georgia,serif; --mono:'Playfair Display',Georgia,serif; }
         * { box-sizing:border-box; }
         html { scroll-behavior:smooth; overflow-x:hidden; }
-        body { min-width:320px; margin:0; color:var(--ink); background:var(--paper); font-family:var(--body); overflow-x:hidden; }
+        body { min-width:320px; margin:0; color:var(--ink); background-color:var(--paper); background-image:radial-gradient(ellipse at 0% 18%,rgba(32,84,59,.1),transparent 38%),radial-gradient(ellipse at 100% 72%,rgba(196,61,74,.08),transparent 36%); font-family:var(--body); overflow-x:hidden; }
         img, video { max-width:100%; }
         a, button { touch-action:manipulation; }
         body::before { content:''; position:fixed; z-index:0; inset:0; pointer-events:none; background:url('BTAlogo.jpg') center 54% / 560px auto no-repeat; opacity:.045; mix-blend-mode:multiply; }
@@ -27,8 +27,8 @@
         .button { display:inline-flex; align-items:center; gap:14px; border:1px solid currentColor; padding:15px 18px; font:700 10px var(--mono); letter-spacing:.12em; text-transform:uppercase; box-shadow:0 4px 0 rgba(9,10,11,.34),0 7px 14px rgba(0,0,0,.16); transform:translateY(-2px); transition:color .25s,background .25s,transform .25s,border-color .25s,box-shadow .25s; }
         .button:hover { color:var(--ink); background:var(--silver); border-color:var(--silver); box-shadow:0 7px 0 rgba(9,10,11,.3),0 12px 18px rgba(0,0,0,.2); transform:translateY(-4px); }
         .button:active { box-shadow:0 1px 0 rgba(9,10,11,.3),0 2px 4px rgba(0,0,0,.14); transform:translateY(2px); }
-        .button.dark { color:var(--bright); background:var(--ink); }
-        .button.dark:hover { color:var(--ink); background:var(--silver); }
+        .button.dark { color:var(--bright); background:var(--christmas-green); border-color:var(--christmas-green); }
+        .button.dark:hover { color:var(--bright); background:var(--christmas-red); border-color:var(--christmas-red); }
         .button, .book-link { opacity:.96; }
         header { position:absolute; z-index:2; width:100%; color:var(--paper); }
         nav { display:flex; align-items:center; justify-content:space-between; padding:25px 0; border-bottom:1px solid rgba(245,244,239,.24); }
@@ -37,12 +37,24 @@
         .nav-links { display:flex; gap:28px; font:700 10px var(--mono); letter-spacing:.16em; text-transform:uppercase; }
         .nav-links a:hover { color:var(--bright); }
         .book-link { border-bottom:1px solid var(--silver); padding-bottom:4px; font:700 10px var(--mono); letter-spacing:.14em; text-transform:uppercase; }
-        .hero { min-height:760px; color:var(--paper); background:var(--ink); position:relative; overflow:hidden; }
-        .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,rgba(8,9,10,.9) 5%,rgba(8,9,10,.58) 48%,rgba(8,9,10,.18)),url('https://images.unsplash.com/photo-1599351431202-1e0f0e4e3b6d?auto=format&fit=crop&w=1800&q=90') center/cover; filter:contrast(1.08) saturate(.82) brightness(.88); }
-        .hero::before { content:''; position:absolute; z-index:1; inset:0; opacity:.24; background:linear-gradient(115deg,transparent 0 47%,rgba(191,196,202,.75) 47.1% 47.25%,transparent 47.35% 100%),linear-gradient(90deg,transparent 0 76%,rgba(191,196,202,.62) 76.1% 76.2%,transparent 76.3%),url('La_bandera.jpg') center/cover; }
+        .hero { min-height:760px; color:var(--paper); background:linear-gradient(90deg,rgba(18,59,44,.9) 0%,rgba(18,59,44,.62) 50%,rgba(18,59,44,.22) 100%),url('Christmas.jpg') center/cover; position:relative; overflow:hidden; }
+        .snowfall { position:fixed; z-index:10; inset:0; overflow:hidden; pointer-events:none; }
+        .snowfall span { position:absolute; top:-8vh; color:rgba(95,112,122,.46); font-size:clamp(12px,1.8vw,20px); text-shadow:0 0 5px rgba(255,255,255,.9); animation:flake-fall linear infinite; }
+        .snowfall span:nth-child(1) { left:5%; animation-duration:13s; animation-delay:-8s; }
+        .snowfall span:nth-child(2) { left:14%; animation-duration:17s; animation-delay:-3s; }
+        .snowfall span:nth-child(3) { left:23%; animation-duration:15s; animation-delay:-12s; }
+        .snowfall span:nth-child(4) { left:32%; animation-duration:19s; animation-delay:-6s; }
+        .snowfall span:nth-child(5) { left:41%; animation-duration:14s; animation-delay:-10s; }
+        .snowfall span:nth-child(6) { left:50%; animation-duration:18s; animation-delay:-2s; }
+        .snowfall span:nth-child(7) { left:59%; animation-duration:16s; animation-delay:-14s; }
+        .snowfall span:nth-child(8) { left:68%; animation-duration:20s; animation-delay:-7s; }
+        .snowfall span:nth-child(9) { left:77%; animation-duration:14s; animation-delay:-11s; }
+        .snowfall span:nth-child(10) { left:86%; animation-duration:18s; animation-delay:-5s; }
+        .snowfall span:nth-child(11) { left:95%; animation-duration:15s; animation-delay:-9s; }
         .hero .wrap { position:relative; z-index:1; min-height:760px; display:flex; align-items:flex-end; padding-bottom:82px; }
         .hero-copy { position:relative; z-index:1; max-width:760px; animation:rise-in .8s ease-out both; }
-        h1 { margin:24px 0 25px; font:700 clamp(54px,8vw,112px)/.95 var(--display); letter-spacing:0; text-transform:uppercase; }
+        h1 { margin:24px 0 25px; font:700 clamp(46px,6vw,84px)/.95 var(--display); letter-spacing:0; text-transform:uppercase; }
+        .hero h1 em { color:var(--christmas-red); }
         h1 em { color:var(--bright); font-style:normal; }
         .hero-note { display:flex; gap:16px; max-width:470px; color:var(--bright); font-size:13px; line-height:1.7; letter-spacing:.02em; }
         .hero-note::before { content:''; width:35px; height:1px; margin-top:10px; flex:none; background:var(--silver); }
@@ -61,7 +73,7 @@
         .service-detail { max-width:330px; margin:17px 0 26px; color:var(--muted); font-size:13px; line-height:1.7; }
         .service-meta { display:flex; justify-content:space-between; width:100%; margin-top:auto; padding-top:18px; border-top:1px solid var(--line); }
         .price { font:700 18px var(--mono); }
-        .price { color:var(--ink); }
+        .price { color:var(--christmas-red); }
         .service-book { margin-top:21px; }
         .social-section { padding-top:28px; }
         .social-head { display:flex; align-items:end; justify-content:space-between; gap:22px; margin-bottom:34px; }
@@ -119,20 +131,22 @@
         .detail p { margin:0; color:var(--muted); font-size:16px; line-height:1.7; }
         .map-address { text-decoration:underline; text-decoration-color:var(--silver); text-underline-offset:4px; transition:color .2s, text-decoration-color .2s; }
         .map-address:hover { color:var(--ink); text-decoration-color:var(--ink); }
-        footer { color:var(--paper); background:var(--ink); }
+        footer { border-top:4px solid var(--christmas-red); color:var(--bright); background:var(--christmas-green); }
         .footer-main { display:flex; align-items:center; justify-content:space-between; padding:35px 0; }
         .footer-note { color:var(--bright); font:10px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
         .footer-bottom { border-top:1px solid rgba(191,196,202,.18); padding:16px 0 22px; color:var(--bright); font:10px var(--mono); }
         .eyebrow { color:var(--muted); }
         .heritage-tag { color:var(--pr-blue); }
-        .button.dark { color:var(--bright); background:var(--ink); }
-        .button.dark:hover { color:var(--ink); background:var(--silver); }
+        .button.dark { color:var(--bright); background:var(--christmas-green); border-color:var(--christmas-green); }
+        .button.dark:hover { color:var(--bright); background:var(--christmas-red); border-color:var(--christmas-red); }
         .nav-links a:hover, .book-link:hover { color:var(--bright); }
         .social-tag { color:var(--silver); }
         input:focus, select:focus, textarea:focus { border-color:var(--ink); box-shadow:0 0 0 2px rgba(11,11,11,.12); }
         @keyframes rise-in { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes flake-fall { to { transform:translate3d(28px,116vh,0) rotate(360deg); } }
+        @media (prefers-reduced-motion:reduce) { .snowfall { display:none; } }
         @media (max-width:720px) {
-            .wrap { padding-left:max(21px, env(safe-area-inset-left)); padding-right:max(21px, env(safe-area-inset-right)); } header nav { flex-wrap:wrap; padding-top:max(18px, env(safe-area-inset-top)); } .nav-links { display:flex; order:3; flex-basis:100%; justify-content:space-between; gap:12px; padding-top:14px; font-size:8px; letter-spacing:.08em; } .logo img { width:100px; height:38px; } .book-link { min-height:44px; display:inline-flex; align-items:center; } .hero,.hero .wrap { min-height:650px; } .hero::after { background-position:62% center; } .hero .wrap { padding-bottom:58px; } h1 { font-size:clamp(54px,14vw,82px); } h1 em { display:inline-block; font-size:clamp(42px,13vw,72px); }
+            .wrap { padding-left:max(21px, env(safe-area-inset-left)); padding-right:max(21px, env(safe-area-inset-right)); } header nav { flex-wrap:wrap; padding-top:max(18px, env(safe-area-inset-top)); } .nav-links { display:flex; order:3; flex-basis:100%; justify-content:space-between; gap:12px; padding-top:14px; font-size:8px; letter-spacing:.08em; } .logo img { width:100px; height:38px; } .book-link { min-height:44px; display:inline-flex; align-items:center; } .hero,.hero .wrap { min-height:650px; } .hero .wrap { padding-bottom:58px; } h1 { font-size:clamp(42px,11vw,68px); } h1 em { display:inline-block; font-size:clamp(36px,10vw,62px); }
             section { padding:78px 0; } section.wrap { padding-top:78px; padding-bottom:78px; } .location-section { grid-template-columns:1fr; gap:34px; } .location-heading h2 { font-size:42px; } h2 { font-size:46px; }
             .services-head { display:block; } .services-head p { margin-top:15px; } .service-list { grid-template-columns:1fr; } .service { min-height:240px; }
             .social-grid { grid-template-columns:1fr; }
@@ -149,7 +163,7 @@
 <body>
     <header><div class="wrap"><nav aria-label="Main navigation"><a class="logo" href="#top" aria-label="BTA Haircuts home"><img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/1416353/biz_photo/319bfc0606434df0bc82b7d8f50e34-bta-haircuts-biz-photo-8b2b841578484220ac114ae731f4dc-booksy.jpeg?size=640x427" alt="BTA Haircuts logo"></a><div class="nav-links"><a href="#services">Services</a><a href="https://booksy.com/en-us/1416353_bta-haircuts_barber-shop_23359_grand-rapids#ba_s=sr_1" target="_blank" rel="noreferrer">Book</a><a href="https://www.instagram.com/btahaircuts/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/p/BTA-Haircuts-61556625807276/" target="_blank" rel="noreferrer">Facebook</a></div><a class="book-link" href="https://booksy.com/en-us/1416353_bta-haircuts_barber-shop_23359_grand-rapids#ba_s=sr_1" target="_blank" rel="noreferrer">Book Today ↗</a></nav></div></header>
     <main id="top">
-        <section class="hero"><div class="wrap"><div class="hero-copy"><div class="eyebrow">Precision Cuts</div><div class="heritage-tag">Boricua roots · precision craft</div><h1>Cut with<br><em>character.</em></h1><div class="hero-note">Grand Rapids, Michigan · Est. 2023<br>Friendly, sharp, and built for your everyday confidence.</div><div class="actions"><a class="button dark" href="https://booksy.com/en-us/1416353_bta-haircuts_barber-shop_23359_grand-rapids#ba_s=sr_1" target="_blank" rel="noreferrer">BOOK HERE ↗</a><a class="button" href="#services">Explore services ↓</a></div></div></div></section>
+        <section class="hero"><div class="wrap"><div class="hero-copy"><div class="eyebrow">Holiday-ready precision</div><div class="heritage-tag">Boricua roots · precision craft</div><h1>'Tis the season<br><em>to look clean.</em></h1><div class="hero-note">Grand Rapids, Michigan · Est. 2023<br>Look sharp for every gathering this season.</div><div class="actions"><a class="button dark" href="https://booksy.com/en-us/1416353_bta-haircuts_barber-shop_23359_grand-rapids#ba_s=sr_1" target="_blank" rel="noreferrer">BOOK YOUR CUT TODAY ↗</a><a class="button" href="#services">Explore services ↓</a></div></div></div></section>
         <section class="experience-section" aria-labelledby="experience-title">
             <div class="experience-wrap">
                 <div class="experience-header">
@@ -206,6 +220,7 @@
         <section class="wrap location-section" id="location"><div class="location-heading"><div class="eyebrow">Visit us</div><h2>Location &amp; Hours</h2></div><div class="details location-details"><div class="detail"><h3>Location</h3><p><a class="map-address" id="map-address" href="https://www.google.com/maps/place/BTA+HAIRCUTS/@42.9122168,-85.6449417,17z/data=!3m2!4b1!5s0x8819b2f60bda9c6d:0xa5ca0d528fd6d9e5!4m6!3m5!1s0x8819b3bb36e40fa7:0xd42481587df85da3!8m2!3d42.9122129!4d-85.6423668!16s%2Fg%2F11s92w4hxf?entry=ttu&g_ep=EgoyMDI2MDkxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noreferrer">950 28th St SE<br>Ste. A200-C, Building A<br>Grand Rapids, MI</a></p></div><div class="detail"><h3>Hours</h3><p>8:00 AM–6:00 PM<br>Mon-Sun</p></div></div></section>
     </main>
     <footer><div class="wrap footer-main"><a class="logo" href="#top" aria-label="BTA Haircuts home"><img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/1416353/biz_photo/319bfc0606434df0bc82b7d8f50e34-bta-haircuts-biz-photo-8b2b841578484220ac114ae731f4dc-booksy.jpeg?size=640x427" alt="BTA Haircuts logo"></a><a class="book-link" href="#top">Back to top ↑</a></div><div class="wrap footer-bottom">© 2023 BTAHaircutsLLC</div></footer>
+    <div class="snowfall" aria-hidden="true"><span>❄</span><span>❅</span><span>❄</span><span>❅</span><span>❄</span><span>❅</span><span>❄</span><span>❅</span><span>❄</span><span>❅</span><span>❄</span></div>
     <script>
         const mapAddress = document.getElementById('map-address');
         if (mapAddress && /iPad|iPhone|iPod/.test(navigator.userAgent)) {
